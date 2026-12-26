@@ -159,10 +159,10 @@ const CATS=['Groceries','Eating out','Housing','Utilities and phone','Transport'
 let S={av:'all',aid:null,more:1,view:'pay',pp:0,tab:'home',month:today().slice(0,7),demo:false,sheet:null,q:''};
 let live={accounts:{},months:{},settings:null},demo=null,db=null,status='loading',seen={},late=false,cache=null,stale=false;
 const D=()=>S.demo?demo:live;
-const LOOKS=[['green','Green','#0f4030'],['navy','Navy','#14284f'],['teal','Teal','#0a4a50'],['purple','Purple','#3b2363'],['burgundy','Burgundy','#571427'],['brown','Brown','#46301f'],['slate','Slate','#2c3947'],['black','Black','#17191c'],['pink','Pink','#b0296f'],['blue','Blue','#0d5488'],['orange','Orange','#8a3a0e'],['olive','Olive','#434a1a']];
+const LOOKS=[['burgundy','Burgundy','#571427'],['orange','Orange','#8a3a0e'],['olive','Olive','#434a1a'],['green','Green','#0f4030'],['teal','Teal','#0a4a50'],['blue','Blue','#0d5488'],['navy','Navy','#14284f'],['purple','Purple','#3b2363'],['pink','Pink','#b0296f'],['brown','Brown','#46301f'],['slate','Slate','#2c3947'],['black','Black','#17191c']];
 const keep=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}},kept_=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const look=()=>({theme:'green',mode:'auto',hide:false,...(live.settings?.look||JSON.parse(kept_('my-money-look')||'{}')),...(S.demo?demo?.settings?.look:null)});
-function applyLook(l=look(),save=true){const e=document.documentElement,t=LOOKS.find(x=>x[0]===l.theme)||LOOKS[0];if(t[0]==='green')delete e.dataset.look;else e.dataset.look=t[0];e.style.colorScheme=l.mode==='auto'?'':l.mode;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[2];if(save&&!S.demo&&(status==='ready'||live.settings))keep('my-money-look',JSON.stringify(l))}
+function applyLook(l=look(),save=true){const e=document.documentElement,t=LOOKS.find(x=>x[0]===l.theme)||LOOKS.find(x=>x[0]==='green');if(t[0]==='green')delete e.dataset.look;else e.dataset.look=t[0];e.style.colorScheme=l.mode==='auto'?'':l.mode;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t[2];if(save&&!S.demo&&(status==='ready'||live.settings))keep('my-money-look',JSON.stringify(l))}
 const setHid=v=>{S.hid=v;keep('my-money-hide',v?'1':null)};
 S.hid=!!kept_('my-money-hide')||!!look().hide;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&look().hide&&!S.hid){setHid(true);render()}});
